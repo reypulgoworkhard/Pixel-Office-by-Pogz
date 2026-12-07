@@ -109,8 +109,9 @@ const hint = (k: { key?: string; from?: "saved" | "env" }) => (!k.key ? undefine
 const enabledOf = (id: ProviderId) => cfgOf(id).enabled ?? true;
 
 // ---- status: local commands and one HTTP call, no model calls; cached and refreshed in the background ----
+// The CLI names here resolve to .cmd shims on Windows; only the shell finds them.
 const run = (cmd: string, args: string[], timeout = 8000) => new Promise<{ ok: boolean; out: string }>((resolve) => {
-  execFile(cmd, args, { timeout, encoding: "utf8" }, (err, stdout, stderr) => resolve({ ok: !err, out: `${stdout ?? ""}${stderr ?? ""}`.trim() }));
+  execFile(cmd, args, { timeout, encoding: "utf8", shell: process.platform === "win32" }, (err, stdout, stderr) => resolve({ ok: !err, out: `${stdout ?? ""}${stderr ?? ""}`.trim() }));
 });
 
 type Probe = Omit<ProviderStatus, "id" | "enabled" | "models" | "custom" | "keyHint">;

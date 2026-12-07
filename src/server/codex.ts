@@ -99,7 +99,8 @@ export function runCodexTurn(turn: CodexTurn, h: CodexHandlers): { done: Promise
   const done = new Promise<CodexResult>((resolve) => {
     const res: CodexResult = { ok: false, inputTokens: 0, outputTokens: 0, cachedTokens: 0, calls: 1 };
     let buf = "", err = "";
-    try { child = spawn("codex", args, { cwd: turn.cwd, stdio: ["pipe", "pipe", "pipe"], env: process.env }); }
+    // on Windows the CLI is a .cmd shim, only reachable through the shell
+    try { child = spawn("codex", args, { cwd: turn.cwd, stdio: ["pipe", "pipe", "pipe"], env: process.env, shell: process.platform === "win32" }); }
     catch (e) { resolve({ ...res, error: (e as Error).message }); return; }
     child.on("error", (e) => resolve({ ...res, error: (e as NodeJS.ErrnoException).code === "ENOENT" ? "codex is not installed (npm i -g @openai/codex, then codex login)" : e.message }));
     child.stdin?.end(turn.prompt);

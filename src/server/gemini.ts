@@ -68,7 +68,8 @@ export function runGeminiTurn(turn: GeminiTurn, h: GeminiHandlers): { done: Prom
     const res: GeminiResult = { ok: false, inputTokens: 0, outputTokens: 0, cachedTokens: 0, calls: 1 };
     let buf = "", err = "";
     const env = { ...process.env, GEMINI_API_KEY: turn.apiKey, GEMINI_CLI_SYSTEM_SETTINGS_PATH: turn.settingsFile, GEMINI_CLI_NO_RELAUNCH: "true" };
-    try { child = spawn("gemini", args, { cwd: turn.cwd, stdio: ["pipe", "pipe", "pipe"], env }); }
+    // on Windows the CLI is a .cmd shim, only reachable through the shell
+    try { child = spawn("gemini", args, { cwd: turn.cwd, stdio: ["pipe", "pipe", "pipe"], env, shell: process.platform === "win32" }); }
     catch (e) { resolve({ ...res, error: (e as Error).message }); return; }
     child.on("error", (e) => resolve({ ...res, error: (e as NodeJS.ErrnoException).code === "ENOENT" ? "gemini is not installed (npm i -g @google/gemini-cli)" : e.message }));
     child.stdin?.end(prompt);

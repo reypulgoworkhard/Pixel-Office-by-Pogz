@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const home = fs.mkdtempSync(path.join(os.tmpdir(), "po-retry-"));
 process.env.PIXEL_OFFICE_HOME = home;
@@ -14,8 +15,8 @@ fs.mkdirSync(bin);
 process.env.PATH = `${bin}${path.delimiter}${process.env.PATH}`;
 
 // a fake engine: fails with `error` the first FAILS times (counted in a file), then answers "ok"
-const fake = (name, fail, ok) => fs.writeFileSync(path.join(bin, name), `#!/usr/bin/env node
-if (process.argv[2] === "debug") process.exit(0); // codex's model list, not a turn
+const fake = (name, fail, ok) => {
+  const body = `if (process.argv[2] === "debug") process.exit(0); // codex's model list, not a turn
 const fs = require("fs"); const f = ${JSON.stringify(path.join(home, name + ".count"))};
 const n = (Number(fs.existsSync(f) ? fs.readFileSync(f, "utf8") : 0)) + 1; fs.writeFileSync(f, String(n));
 fs.appendFileSync(f + ".args", process.argv.slice(2).join(" ") + "\\n");
@@ -23,8 +24,15 @@ process.stdin.resume(); process.stdin.on("end", () => {
   const lines = n <= Number(process.env.FAILS || 0) ? ${JSON.stringify(fail)} : ${JSON.stringify(ok)};
   if (n <= Number(process.env.FAILS || 0) && process.env.FAIL_MSG) for (const l of lines) if (l.error) l.error.message = process.env.FAIL_MSG;
   for (const l of lines) console.log(JSON.stringify(l));
-});
-`, { mode: 0o755 });
+});`;
+  if (process.platform === "win32") {
+    const js = path.join(bin, name + ".js");
+    fs.writeFileSync(js, body + "\n");
+    fs.writeFileSync(path.join(bin, name + ".cmd"), `@echo off\r\nnode "${js}" %*\r\n`);
+  } else {
+    fs.writeFileSync(path.join(bin, name), `#!/usr/bin/env node\n` + body + "\n", { mode: 0o755 });
+  }
+};
 fake("codex",
   [{ type: "thread.started", thread_id: "th-1" }, { type: "turn.failed", error: { message: "exceeded retry limit, last status: 429 Too Many Requests" } }],
   [{ type: "thread.started", thread_id: "th-1" }, { type: "item.completed", item: { type: "agent_message", text: "ok" } }, { type: "turn.completed", usage: { input_tokens: 1, output_tokens: 1 } }]);
@@ -33,12 +41,13 @@ fake("gemini",
   [{ type: "init", session_id: "gs-1" }, { type: "message", role: "assistant", content: "ok" }, { type: "result", status: "success", stats: { input_tokens: 1, output_tokens: 1 } }]);
 
 const dist = path.resolve(import.meta.dirname, "..", "dist", "server");
-const { isTransient } = await import(path.join(dist, "retry.js"));
-const { Employee } = await import(path.join(dist, "employee.js"));
-const { Store } = await import(path.join(dist, "store.js"));
-const { Board } = await import(path.join(dist, "board.js"));
-const { initRuntime } = await import(path.join(dist, "runtime.js"));
-const { Translator, loadLocale } = await import(path.join(dist, "i18n.js"));
+const u = (f) => pathToFileURL(path.join(dist, f)).href;
+const { isTransient } = await import(u("retry.js"));
+const { Employee } = await import(u("employee.js"));
+const { Store } = await import(u("store.js"));
+const { Board } = await import(u("board.js"));
+const { initRuntime } = await import(u("runtime.js"));
+const { Translator, loadLocale } = await import(u("i18n.js"));
 initRuntime({ offices: [], taskSessions: true }, new Translator(loadLocale("en").data));
 
 // ---- classifier ----
