@@ -1,0 +1,9 @@
+{
+ "id": "openai_pdf",
+ "sha": "49f948faa9258a0c61caceaf225e179651397431",
+ "vendor": "OpenAI",
+ "repo": "openai/skills",
+ "hash": "41091d91154e6f7167726f878682b6f7af5edd09b68e7c6e6306d14da607d478",
+ "strippedAllowedTools": false,
+ "installedAt": 1796632937102
+}

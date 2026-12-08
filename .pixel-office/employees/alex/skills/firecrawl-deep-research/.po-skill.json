@@ -1,0 +1,9 @@
+{
+ "id": "firecrawl_firecrawl-deep-research",
+ "sha": "3a410054eb2a4bbb1545d0fd88d4cb282f64624f",
+ "vendor": "Firecrawl",
+ "repo": "firecrawl/skills",
+ "hash": "21bdb113b789c70d439ba28c138e5df7ab92f4983c323bdda5f23015b8957b2f",
+ "strippedAllowedTools": false,
+ "installedAt": 1796632958656
+}

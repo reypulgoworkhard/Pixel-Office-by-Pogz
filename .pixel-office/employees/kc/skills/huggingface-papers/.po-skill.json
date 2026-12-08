@@ -1,0 +1,9 @@
+{
+ "id": "huggingface_huggingface-papers",
+ "sha": "80f9fa530e46f4ae642fcb9e1725bad0e1979395",
+ "vendor": "Hugging Face",
+ "repo": "huggingface/skills",
+ "hash": "d10f77f78592263ed257ff1be56ab53469490ada7e8158460037af88c52454a7",
+ "strippedAllowedTools": false,
+ "installedAt": 1796632973380
+}

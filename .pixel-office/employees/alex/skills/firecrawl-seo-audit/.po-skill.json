@@ -1,0 +1,9 @@
+{
+ "id": "firecrawl_firecrawl-seo-audit",
+ "sha": "3a410054eb2a4bbb1545d0fd88d4cb282f64624f",
+ "vendor": "Firecrawl",
+ "repo": "firecrawl/skills",
+ "hash": "5671d7928e541b8ff53fff37871d7da7a082cc81d7b6ca31bd8e49fa40b5bf3e",
+ "strippedAllowedTools": false,
+ "installedAt": 1796632968556
+}

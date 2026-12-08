@@ -1,0 +1,4 @@
+# written by pixel-office: backup, temp and corrupt copies of its own files
+*.bak
+*.tmp-*
+*.corrupt-*

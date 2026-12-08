@@ -1,0 +1,9 @@
+{
+ "id": "firecrawl_firecrawl-competitive-intel",
+ "sha": "3a410054eb2a4bbb1545d0fd88d4cb282f64624f",
+ "vendor": "Firecrawl",
+ "repo": "firecrawl/skills",
+ "hash": "6fb3cd16d2dc8ac5ecaf9231fea3c9ad05cbeac1a9663bb9bec9deb63ae5f6cc",
+ "strippedAllowedTools": false,
+ "installedAt": 1796632963478
+}

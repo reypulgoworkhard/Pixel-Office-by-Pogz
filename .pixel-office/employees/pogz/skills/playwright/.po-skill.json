@@ -1,0 +1,9 @@
+{
+ "id": "openai_playwright",
+ "sha": "49f948faa9258a0c61caceaf225e179651397431",
+ "vendor": "OpenAI",
+ "repo": "openai/skills",
+ "hash": "619e0a585c148c00a2d33b73888797294d1db0d34401f70cb09014b13c8eee0a",
+ "strippedAllowedTools": false,
+ "installedAt": 1796633323736
+}

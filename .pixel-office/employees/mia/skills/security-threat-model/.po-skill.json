@@ -1,0 +1,9 @@
+{
+ "id": "openai_security-threat-model",
+ "sha": "49f948faa9258a0c61caceaf225e179651397431",
+ "vendor": "OpenAI",
+ "repo": "openai/skills",
+ "hash": "a262f878637565892051aa945c88e8748e743896c20925b59c5c2d7d79e061a7",
+ "strippedAllowedTools": false,
+ "installedAt": 1796633022308
+}

@@ -1,0 +1,9 @@
+{
+ "id": "anthropics_mcp-builder",
+ "sha": "8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4",
+ "vendor": "Anthropic",
+ "repo": "anthropics/skills",
+ "hash": "09dbc5304106f99933581f90b5181657a3f1981c7adddf1880fb8eaf2e357378",
+ "strippedAllowedTools": false,
+ "installedAt": 1796633235461
+}

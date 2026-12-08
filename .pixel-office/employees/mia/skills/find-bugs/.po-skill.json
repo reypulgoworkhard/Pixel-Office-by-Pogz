@@ -1,0 +1,9 @@
+{
+ "id": "getsentry_find-bugs",
+ "sha": "d18b7aa8ba878354e5c348310230e652f7690f9c",
+ "vendor": "Sentry",
+ "repo": "getsentry/skills",
+ "hash": "7bf00be700d1d205b747126aa96d3587bbc2855cd09897614676e179eebe35ed",
+ "strippedAllowedTools": false,
+ "installedAt": 1796633005153
+}

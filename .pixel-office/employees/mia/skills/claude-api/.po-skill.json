@@ -1,0 +1,9 @@
+{
+ "id": "anthropics_claude-api",
+ "sha": "8a1541c4a3ffa5a20a5a91de0dcf3f0bab1d1ef4",
+ "vendor": "Anthropic",
+ "repo": "anthropics/skills",
+ "hash": "f86ee0946009637b7b80c68bac90a051c6c3bd3d81c338692998a352ebe00cb5",
+ "strippedAllowedTools": false,
+ "installedAt": 1796633287179
+}

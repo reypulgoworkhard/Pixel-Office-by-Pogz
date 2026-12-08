@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Start-Process \"http://localhost:3000\")",
+      "WebSearch",
+      "Bash(mkdir -p office/Scout/handoffs office/Scout/scrapes office/Scout/notes 2>/dev/null; ls office/Scout/)",
+      "Bash(mkdir -p \"C:/Users/Asus/.pixel-office/employees/office/Quill/briefs\" \"C:/Users/Asus/.pixel-office/employees/office/Quill/scripts\" \"C:/Users/Asus/.pixel-office/employees/office/Quill/captions\" \"C:/Users/Asus/.pixel-office/employees/office/Quill/voice/samples\" \"C:/Users/Asus/.pixel-office/employees/office/Quill/notes\")",
+      "Bash(python -c \"import whisper\")",
+      "Bash(timeout 120 pip install openai-whisper --quiet)",
+      "Bash(echo \"EXIT:$?\")",
+      "Bash(python -m pip --version)",
+      "Bash(python -c \"import faster_whisper\")",
+      "Bash(python -c \"import speech_recognition\")",
+      "Bash(python -c ' *)",
+      "PowerShell(Get-ChildItem -Path \"C:\\\\Users\\\\Asus\\\\.pixel-office\\\\employees\\\\office\\\\Quill\" -Recurse -File | Where-Object { $_.Extension -notin '.mp4','.jpg' } | Select-Object FullName, Length)",
+      "Bash(cd /c/Users/Asus/.pixel-office && ls; echo \"=== find navbar ===\"; find . -iname \"Navbar.tsx\" -not -path \"*/node_modules/*\" 2>/dev/null | head; echo \"=== find projects ===\"; find . -maxdepth 4 -name \"package.json\" -not -path \"*/node_modules/*\" 2>/dev/null | head)",
+      "Read(//c/Users/Asus/**)",
+      "Read(//c/Users/Asus/rey-pulgo-portfolio/**)",
+      "Bash(npm run *)",
+      "PowerShell(Get-Process -Name \"node\" -ErrorAction SilentlyContinue)",
+      "PowerShell(netstat -ano)",
+      "Bash(mkdir -p \"C:\\\\Users\\\\Asus\\\\.pixel-office\\\\employees\\\\aura\\\\style\")",
+      "Bash(mkdir -p \"C:\\\\Users\\\\Asus\\\\.pixel-office\\\\employees\\\\aura\\\\specs\")",
+      "Bash(mkdir -p \"C:\\\\Users\\\\Asus\\\\.pixel-office\\\\employees\\\\aura\\\\briefs\")",
+      "Bash(mkdir -p \"C:\\\\Users\\\\Asus\\\\.pixel-office\\\\employees\\\\aura\\\\Outputs\")",
+      "PowerShell($tools = @\\(\\); foreach \\($t in 'python','python3','magick','inkscape','node'\\) { $c = Get-Command $t -ErrorAction SilentlyContinue; if \\($c\\) { $tools += \"$t\\($c,t: 000X\\) $\\($t\\): $\\($c.Source\\)\" } }; $tools; python -c \"import PIL; print\\('Pillow', PIL.__version__\\)\" 2>$null)",
+      "mcp__replicate__create_predictions",
+      "mcp__canva__create-design",
+      "Bash(curl -sL \"https://export-download.canva.com/P1BfA/DAHdCeP1BfA/-1/0/0001-6290927287245615947.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAQYCGKMUH7IWBH45X%2F20261207%2Fus-east-1%2Fs3%Faws4_request&X-Amz-Date=20261207T035108Z&X-Amz-Expires=24888&X-Amz-Signature=b8b81f76e6dc64efc37830c37acb381083d839a26bf6269c1a9b815a9e3f81f5&X-Amz-SignedHeaders=host%3Bx-amz-expected-bucket-owner&response-expires=Mon%2C%2007%20Dec%202026%2010%3A45%3A56%20GMT\" -o BAO-8th-Anniversary-Poster.png)",
+      "Bash(rm \"C:\\\\Users\\\\Asus\\\\.pixel-office\\\\employees\\\\aura\\\\Outputs\\\\BAO-8th-Anniversary-Poster.png\")",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}

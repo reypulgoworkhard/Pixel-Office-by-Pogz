@@ -1,0 +1,9 @@
+{
+  "locale": "en",
+  "port": 4747,
+  "employeesDir": ".pixel-office/employees",
+  "dataDir": ".pixel-office/data",
+  "memoryFile": ".pixel-office/memory.md",
+  "syncClaudeAgents": true,
+  "refreshHours": 24
+}

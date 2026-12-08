@@ -1,0 +1,9 @@
+{
+ "id": "resend-skills_react-email",
+ "sha": "edbfece3f4029ff8258ac74e000ec8282377f317",
+ "vendor": "Resend",
+ "repo": "resend/resend-skills",
+ "hash": "c105bacf19e5e2dba16f9410dccbbbfd241076a53dae5f53e47dc412a90dc9c7",
+ "strippedAllowedTools": false,
+ "installedAt": 1796632824483
+}
